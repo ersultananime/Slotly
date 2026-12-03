@@ -16,9 +16,12 @@ export const requireUser = cache(async () => {
 
 export const requireCompany = cache(async () => {
   const { supabase, user } = await requireUser()
-  const { data: company, error } = await supabase.from('companies')
+  const { data: company, error, status } = await supabase.from('companies')
     .select('id').eq('user_id', user.id).maybeSingle()
-  if (error) throw new Error('Не удалось загрузить компанию.')
+  if (error) {
+    console.error('dashboard_company_load_failed', { code: error.code, status, message: error.message })
+    throw new Error('Не удалось загрузить компанию.')
+  }
   if (!company) throw new Error('Компания не найдена. Обратитесь в поддержку Slotly.')
   return { supabase, user, companyId: company.id as string }
 })
