@@ -95,7 +95,7 @@ export default function RegisterPage() {
             Создать аккаунт
           </h1>
           <p className="text-sm text-slate-500 mt-1">
-            14 дней бесплатно — без карты
+            Бесплатно до 24 декабря 2026 года
           </p>
         </div>
 

@@ -2,13 +2,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowRight,
-  Check,
   Code2,
   FileCheck2,
   Inbox,
   ShieldCheck,
 } from 'lucide-react';
-import { PRICING } from '@/lib/config';
+import WhatsAppForm from './components/WhatsAppForm';
 import ChatWidgetDemo from './components/ChatWidgetDemo';
 
 const capabilities = [
@@ -114,7 +113,8 @@ export default function Home() {
               </div>
               <div>
                 <dt className="text-sm text-[#6b756f]">Доступ</dt>
-                <dd className="mt-1 font-semibold">14 дней бесплатно</dd>
+                <dd className="mt-1 font-semibold">Бесплатно до 24 декабря 2026</dd>
+                <dd className="mt-2"><a className="font-semibold text-[#a13a0c] underline underline-offset-4" href="#pricing">Заказать настройку за 1 000 ₸</a></dd>
               </div>
             </dl>
           </div>
@@ -204,32 +204,19 @@ export default function Home() {
         <section id="pricing" className="scroll-mt-20">
           <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:py-24">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.08em] text-[#a13a0c]">Тариф после бета-теста</p>
-              <h2 className="mt-4 text-4xl font-bold tracking-[-0.04em] sm:text-5xl">
-                <span className="tabular-nums">{PRICING.amount.toLocaleString('ru-RU')}</span> {PRICING.currency}
-                <span className="block text-lg font-medium tracking-normal text-[#68736d]">в месяц</span>
-              </h2>
-              <p className="mt-6 max-w-md leading-7 text-[#5f6a64]">
-                Первые {PRICING.trialDays} дней бесплатно. Карта для начала теста не требуется.
-              </p>
+              <h2 className="text-3xl font-bold tracking-tight">Настройка под ваш сайт</h2>
+              <p className="mt-4 text-4xl font-bold">1 000 ₸ <span className="text-base font-medium">один раз</span></p>
+              <p className="mt-5 leading-7">Подготовим ответы по материалам вашего сайта, покажем работу чата и отправим код с инструкцией по установке.</p>
+              <p className="mt-3 leading-7">Учебная версия работает до 24 декабря 2026 года. Самостоятельная настройка бесплатна.</p>
             </div>
 
             <div>
-              <ul className="grid gap-4 sm:grid-cols-2">
-                {PRICING.features.map((feature) => (
-                  <li key={feature} className="flex gap-3 leading-6 text-[#354039]">
-                    <Check aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-[#a13a0c]" strokeWidth={2.5} />
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href="/register"
-                className="mt-9 inline-flex min-h-12 items-center gap-2 rounded-lg bg-[#b9430f] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#96360c] motion-safe:active:scale-[0.96]"
-              >
-                Начать бесплатный тест
-                <ArrowRight aria-hidden="true" className="size-4" strokeWidth={2.5} />
-              </Link>
+              <p className="mb-5 leading-7">Отправьте ссылку на сайт. После демонстрации согласуем заказ и пришлём реквизиты Kaspi в WhatsApp. Оплату подтвердим вручную в том же чате.</p>
+              <WhatsAppForm mode="order" />
+              <details id="feedback" className="mt-7 border-t border-black/15 pt-5">
+                <summary className="cursor-pointer font-semibold text-[#a13a0c]">Оставить отзыв о Slotly</summary>
+                <WhatsAppForm mode="feedback" />
+              </details>
             </div>
           </div>
         </section>
