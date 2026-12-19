@@ -180,7 +180,8 @@ export default function DashboardHome({ email, companyId, initialContent }: {
           <KnowledgeBaseForm initialContent={initialContent} companyId={companyId} />
         </section>
         <section id="widget-code" tabIndex={-1} className="mt-8 scroll-mt-32 rounded-2xl border border-slate-200 bg-white p-6">
-          <h2 className="text-xl font-bold">Шаг 2. Подключение виджета</h2>
+          <h2 className="text-xl font-bold">Шаг 2. Установите виджет на сайт</h2>
+          <p className="mt-2 text-sm leading-6 text-slate-500">Выберите платформу — Slotly покажет, куда вставить код и как проверить результат.</p>
           <WidgetCode companyId={companyId} />
         </section>
         {signOutError && <p role="alert" className="mt-4 text-red-700">{signOutError}</p>}
