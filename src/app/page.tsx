@@ -1,31 +1,14 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import {
-  ArrowRight,
-  Code2,
-  FileCheck2,
-  Inbox,
-  ShieldCheck,
-} from 'lucide-react';
+import { ArrowRight, ShieldCheck } from 'lucide-react';
+import './landing.css';
 import WhatsAppForm from './components/WhatsAppForm';
 import ChatWidgetDemo from './components/ChatWidgetDemo';
 
-const capabilities = [
-  {
-    icon: FileCheck2,
-    title: 'Подготовьте точные ответы',
-    text: 'Укажите сайт, проверьте собранную информацию и исправьте цены, контакты или условия до публикации.',
-  },
-  {
-    icon: Code2,
-    title: 'Подключите одной строкой',
-    text: 'Добавьте готовый JavaScript-код на сайт. Виджет работает отдельно и не требует переделывать страницы.',
-  },
-  {
-    icon: Inbox,
-    title: 'Получайте обращения',
-    text: 'Если посетителю нужен человек, он может добровольно оставить контакт. Заявка появится в личном кабинете.',
-  },
+const conversation = [
+  'Вы выезжаете за пределы Алматы?',
+  'Да, мастер работает и в области. Оставьте контакт, чтобы уточнить стоимость выезда.',
+  'Хочу уточнить цену. Мой Telegram — @example.',
 ];
 
 const steps = [
@@ -61,7 +44,7 @@ export default function Home() {
           </div>
 
           <div className="flex items-center gap-2 sm:gap-4">
-            <Link href="/login" className="hidden px-2 py-2 text-sm font-semibold text-[#53605a] hover:text-[#18201c] sm:inline-flex">
+            <Link href="/login" className="px-2 py-2 text-sm font-semibold text-[#53605a] hover:text-[#18201c]">
               Войти
             </Link>
             <Link
@@ -77,77 +60,44 @@ export default function Home() {
       </header>
 
       <main id="content">
-        <section className="mx-auto grid max-w-6xl gap-14 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[minmax(0,1.04fr)_minmax(360px,0.96fr)] lg:items-center lg:py-24">
-          <div className="min-w-0">
-            <p className="mb-6 text-sm font-semibold uppercase tracking-[0.08em] text-[#a13a0c]">
-              ИИ-консультант для сайта
-            </p>
-            <h1 className="max-w-3xl text-4xl font-bold leading-[1.08] tracking-[-0.04em] text-balance sm:text-5xl lg:text-[3.75rem]">
-              Отвечайте посетителям, даже когда вы офлайн
-            </h1>
-            <p className="mt-6 max-w-[62ch] text-base leading-7 text-[#53605a] text-pretty sm:text-lg sm:leading-8">
-              Slotly изучает информацию о компании, отвечает на вопросы и сохраняет контакты заинтересованных клиентов. Вы проверяете каждый ответ до запуска.
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link
-                href="/register"
-                className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-[#b9430f] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#96360c] motion-safe:active:scale-[0.96]"
-              >
-                Создать консультанта
-                <ArrowRight aria-hidden="true" className="size-4" strokeWidth={2.5} />
-              </Link>
-              <a href="#demo" className="inline-flex min-h-12 items-center border-b border-[#18201c] px-1 text-sm font-semibold text-[#18201c] hover:border-[#b9430f] hover:text-[#a13a0c]">
-                Проверить демо
-              </a>
+        <section className="slotly-hero">
+          <div className="slotly-stage">
+            <div className="slotly-copy">
+              <p className="slotly-kicker">ИИ-консультант для сайта</p>
+              <h1>Вы офлайн.<br />Сайт <em>отвечает.</em></h1>
+              <p className="slotly-description">Slotly отвечает на вопросы по материалам вашего сайта и собирает заявки, пока вы заняты.</p>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                <Link href="/register" className="slotly-primary">
+                  Начать бесплатно <ArrowRight aria-hidden size={18} />
+                </Link>
+                <a href="#demo" className="py-3 font-medium underline underline-offset-4">Попробовать чат</a>
+              </div>
+              <a href="#pricing" className="slotly-price">Заказать настройку за 1 000 ₸ ↗</a>
+              <p className="mt-2 text-sm text-[#bdc9c3]">Доступ до 24 декабря 2026 года</p>
             </div>
-
-            <dl className="mt-12 grid max-w-xl grid-cols-1 gap-5 border-t border-black/10 pt-6 sm:grid-cols-3">
-              <div>
-                <dt className="text-sm text-[#6b756f]">Подготовка</dt>
-                <dd className="mt-1 font-semibold">до 5 страниц</dd>
+            <div id="demo" className="slotly-demo">
+              <div className="slotly-orbit" aria-hidden="true" />
+              <div className="slotly-bot" aria-hidden="true">
+                <div className="slotly-head">
+                  <div className="slotly-visor"><i /><i /><b /></div>
+                </div>
+                <span /><span />
               </div>
-              <div>
-                <dt className="text-sm text-[#6b756f]">Установка</dt>
-                <dd className="mt-1 font-semibold">1 строка кода</dd>
-              </div>
-              <div>
-                <dt className="text-sm text-[#6b756f]">Доступ</dt>
-                <dd className="mt-1 font-semibold">Бесплатно до 24 декабря 2026</dd>
-                <dd className="mt-2"><a className="font-semibold text-[#a13a0c] underline underline-offset-4" href="#pricing">Заказать настройку за 1 000 ₸</a></dd>
-              </div>
-            </dl>
-          </div>
-
-          <div id="demo" className="min-w-0 scroll-mt-24">
-            <ChatWidgetDemo />
+              <ChatWidgetDemo />
+            </div>
           </div>
         </section>
 
-        <section id="capabilities" className="scroll-mt-20 border-y border-black/10 bg-white">
-          <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[0.78fr_1.22fr] lg:py-24">
+        <section id="capabilities" className="scroll-mt-20">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:py-24">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.08em] text-[#a13a0c]">Что делает Slotly</p>
-              <h2 className="mt-4 max-w-md text-3xl font-bold leading-[1.16] tracking-[-0.03em] text-balance sm:text-4xl">
-                Один консультант вместо набора разрозненных форм
-              </h2>
-              <p className="mt-5 max-w-[54ch] leading-7 text-[#5f6a64] text-pretty">
-                Посетитель получает ответ в том же окне, а вам остаётся только обработать обращения, которым действительно нужен человек.
-              </p>
+              <p className="text-sm font-semibold text-[#a13a0c]">Пример для сервисного центра</p>
+              <h2 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">Как вопрос становится заявкой</h2>
+              <p className="mt-5 max-w-md leading-7 text-[#53605a]">Когда нужна помощь мастера, Slotly предлагает оставить контакт. После отправки формы заявка появится в вашем кабинете.</p>
             </div>
-
-            <div className="divide-y divide-black/10 border-t border-black/10">
-              {capabilities.map(({ icon: Icon, title, text }) => (
-                <article key={title} className="grid gap-4 py-7 sm:grid-cols-[48px_minmax(0,1fr)] sm:gap-6">
-                  <div className="flex size-12 items-center justify-center rounded-lg bg-[#f8e6dc] text-[#a13a0c]">
-                    <Icon aria-hidden="true" className="size-5" strokeWidth={2} />
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold tracking-[-0.01em]">{title}</h3>
-                    <p className="mt-2 max-w-[62ch] leading-7 text-[#5f6a64] text-pretty">{text}</p>
-                  </div>
-                </article>
-              ))}
+            <div className="slotly-example">
+              {conversation.map(line => <p key={line}>{line}</p>)}
+              <div><strong>Заявка на выезд</strong><span>@example</span></div>
             </div>
           </div>
         </section>
@@ -164,10 +114,10 @@ export default function Home() {
               </p>
             </div>
 
-            <ol className="mt-12 grid border-t border-white/20 lg:grid-cols-3">
+            <ol className="slotly-steps">
               {steps.map(([number, title, text], index) => (
                 <li key={number} className={'py-8 lg:px-7 ' + (index > 0 ? 'border-t border-white/20 lg:border-s lg:border-t-0' : 'lg:ps-0')}>
-                  <span className="font-mono text-sm text-[#f2a071]">{number}</span>
+                  <span>{number}</span>
                   <h3 className="mt-6 text-xl font-semibold tracking-[-0.02em]">{title}</h3>
                   <p className="mt-3 leading-7 text-[#bec8c2] text-pretty">{text}</p>
                 </li>
@@ -246,7 +196,7 @@ export default function Home() {
             <Image src="/logo.jpeg" alt="" width={28} height={28} className="rounded-md" />
             <span className="font-semibold">Slotly</span>
           </div>
-          <p>ИИ-консультант для ответов и обращений с сайта.</p>
+          <a className="slotly-back" href="#content">Вернуться к чату ↑</a>
           <p>© 2026 Slotly</p>
         </div>
       </footer>

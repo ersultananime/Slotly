@@ -1,0 +1,134 @@
+.slotly-hero {
+  overflow: hidden;
+  color: #fffaf0;
+  background: radial-gradient(ellipse at 74% 45%, #425448, transparent 48%), #13211d;
+}
+.slotly-stage {
+  max-width: 76rem;
+  margin: auto;
+  padding: 3rem 2rem 4rem;
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  align-items: center;
+  gap: 2rem;
+}
+.slotly-copy { position: relative; z-index: 1; }
+.slotly-kicker { display: flex; align-items: center; gap: .8rem; font-weight: 500; }
+.slotly-kicker::before { content: ''; width: 2.6rem; height: 2px; background: #ff914e; }
+.slotly-copy h1 {
+  margin: 1.5rem 0;
+  font-size: clamp(3rem, 6.3vw, 5rem);
+  line-height: 1.02;
+  font-weight: 650;
+  letter-spacing: -.062em;
+}
+.slotly-copy em { font-family: Georgia, serif; font-weight: 400; color: #ffa264; letter-spacing: -.05em; }
+.slotly-description { max-width: 27rem; margin-bottom: 2rem; font-size: 1.16rem; line-height: 1.55; color: #d5ded7; }
+.slotly-primary { display: inline-flex; align-items: center; gap: 1rem; padding: .95rem 1.4rem; background: #ff914e; color: #162019; border-radius: .8rem; font-weight: 650; }
+.slotly-primary:hover { background: #ffae78; }
+.slotly-price { display: inline-block; margin-top: 2rem; color: #ffc59f; }
+.slotly-price:hover, .slotly-back:hover { text-decoration: underline; }
+.slotly-demo { position: relative; padding-top: 9rem; scroll-margin-top: 5rem; min-width: 0; }
+.slotly-demo > section { position: relative; border: 1px solid #ffffff65; border-radius: 1.6rem; box-shadow: 0 25px 65px #0005; }
+.slotly-demo > section > header { background: linear-gradient(115deg,#40534b,#21332e); }
+.slotly-orbit {
+  position: absolute;
+  width: 135%;
+  aspect-ratio: 1.55;
+  left: -17%;
+  top: 14%;
+  transform: rotate(-32deg);
+  border-radius: 50%;
+  border: 1px solid #ffffff40;
+  box-shadow: 0 0 0 35px #ffffff05, 0 0 0 75px #ffffff04;
+}
+.slotly-bot {
+  position: absolute;
+  pointer-events: none;
+  left: 50%;
+  top: 0;
+  width: 200px;
+  height: 150px;
+  transform: translateX(-50%);
+  z-index: 2;
+  perspective: 600px;
+}
+.slotly-head {
+  position: absolute;
+  inset: 9px 6px 0;
+  border-radius: 45% 45% 38% 38%;
+  background: radial-gradient(ellipse at 35% 5%, #ffbe77, #ff741e 55%, #bb3606 85%);
+  box-shadow: inset 3px 5px 6px #ffebbd99, inset -5px -9px 12px #79270366, 0 10px 18px #0004;
+  transform: rotateY(-12deg) rotateZ(-6deg);
+  transition: transform .45s;
+}
+.slotly-demo:is(:hover,:focus-within) .slotly-head { transform: rotateX(-13deg) rotateZ(5deg); }
+.slotly-head::before, .slotly-head::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 45px;
+  top: 52px;
+  border-radius: 10px;
+  background: linear-gradient(#ffd08e, #ff811f 45%, #ad380e);
+  box-shadow: 0 2px 6px #57230770;
+}
+.slotly-head::before { left: -9px; }
+.slotly-head::after { right: -9px; }
+.slotly-visor {
+  position: absolute;
+  inset: 23px 20px 22px 14px;
+  border-radius: 42% / 48%;
+  background: linear-gradient(155deg,#6c7971, #182521 42%, #08110e 75%);
+  box-shadow: 0 3px 2px #ffab60, inset 0 4px 6px #0009;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 42px;
+}
+.slotly-visor i { width: 14px; height: 32px; border-radius: 20px; background: #fff8dc; box-shadow: 0 0 13px #fff4c899; }
+.slotly-visor b { position: absolute; bottom: 19px; width: 24px; height: 12px; border: 4px solid #fff8dc; border-top: 0; border-radius: 0 0 20px 20px; }
+.slotly-bot span {
+  position: absolute;
+  bottom: -8px;
+  left: -20px;
+  width: 53px;
+  height: 34px;
+  border-radius: 22px 22px 14px 14px;
+  background: radial-gradient(at 40% 15%, #ffcd88, #ff751a 55%, #bc3806);
+  box-shadow: 0 5px 7px #0004;
+}
+.slotly-bot span:last-child { left: auto; right: -20px; }
+.slotly-example { display: grid; gap: .85rem; font-size: .96rem; }
+.slotly-example p { max-width: 84%; padding: .9rem 1.2rem; border-radius: 1.3rem 1.3rem .2rem 1.3rem; background: #fae0cc; justify-self: end; }
+.slotly-example p:nth-child(2) { justify-self: start; background: white; border-radius: 1.3rem 1.3rem 1.3rem .2rem; }
+.slotly-example div { display: flex; justify-content: space-between; gap: .6rem; flex-wrap: wrap; border-top: 1px dashed #979e97; margin-top: .5rem; padding-top: 1rem; }
+.slotly-steps { display: grid; grid-template-columns: repeat(3,1fr); margin-top: 2rem; }
+.slotly-steps li { position: relative; }
+.slotly-steps span { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; color: #19271e; background: #ffa264; font-weight: 700; }
+@media (min-width:1024px) {
+  .slotly-steps li:not(:last-child)::after { content: ''; position: absolute; height: 1px; top: 3.5rem; left: 6rem; right: 0; background: #ffa26480; }
+}
+@keyframes blink { 0%,94%,100% {transform:scaleY(1)} 97% {transform:scaleY(.08)} }
+@keyframes arrive { from {opacity:0; transform:translateY(15px)} to {opacity:1; transform:none} }
+@media (prefers-reduced-motion:no-preference) {
+  .slotly-visor i { animation: blink 4s infinite; }
+  .slotly-demo article { animation: arrive .3s ease-out; }
+  @supports (animation-timeline: view()) {
+    .slotly-example > * { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  }
+}
+@media (max-width:1023px) {
+  .slotly-steps { grid-template-columns: 1fr; }
+}
+@media (max-width:850px) {
+  .slotly-stage { grid-template-columns: 1fr; max-width: 34rem; padding: 2.5rem 1.25rem; }
+  .slotly-copy h1 { font-size: clamp(2rem, 10.6vw, 4rem); }
+  .slotly-description { font-size: 1rem; margin-bottom: 1.2rem; }
+  .slotly-demo { padding-top: 7rem; }
+  .slotly-bot { transform-origin: top; transform: translateX(-50%) scale(.78); }
+  .slotly-price { margin-top: 1rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .slotly-head { transition: none; transform: none !important; }
+}

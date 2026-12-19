@@ -14,14 +14,14 @@ interface Message {
 const INITIAL_MESSAGES: Message[] = [
   {
     id: '1',
-    text: 'Здравствуйте! Я консультант Slotly. Задайте вопрос о возможностях, установке или работе с заявками.',
+    text: 'Привет! Я Slotly. Спросите, как подключить меня к вашему сайту или сколько стоит настройка.',
     sender: 'bot',
     time: '12:00',
   },
 ];
 
 const QUICK_QUESTIONS = [
-  'Что уже работает?',
+  'Сколько стоит?',
   'Как установить виджет?',
   'Где хранятся заявки?',
 ];
@@ -143,7 +143,7 @@ export default function ChatWidgetDemo() {
 
       <div
         ref={messageListRef}
-        className="h-[310px] space-y-4 overflow-y-auto overscroll-contain bg-[#f5f3ee] p-4 sm:p-5"
+        className="h-[180px] space-y-4 overflow-y-auto overscroll-contain bg-[#f5f3ee] p-4 sm:p-5"
         role="log"
         aria-live="polite"
         aria-relevant="additions"
@@ -155,7 +155,7 @@ export default function ChatWidgetDemo() {
           >
             <p
               className={
-                'max-w-[88%] whitespace-pre-wrap rounded-lg px-4 py-3 text-sm leading-6 ' +
+                'max-w-[95%] whitespace-pre-wrap wrap-anywhere rounded-xl px-4 py-3 text-sm leading-6 ' +
                 (message.sender === 'user'
                   ? 'bg-[#b9430f] text-white'
                   : 'border border-black/10 bg-white text-[#28332d]')
@@ -163,11 +163,11 @@ export default function ChatWidgetDemo() {
             >
               {message.text}
             </p>
-            <time className="mt-1.5 px-1 text-xs text-[#66716b]">{message.time}</time>
+            {message.id !== '1' && <time className="mt-1.5 px-1 text-xs text-[#66716b]">{message.time}</time>}
           </article>
         ))}
 
-        <div className="min-h-6 text-sm text-[#68736d]" role="status">
+        <div className="text-sm text-[#68736d] empty:hidden" role="status">
           {isTyping ? 'Slotly готовит ответ…' : ''}
         </div>
       </div>
